@@ -1,0 +1,13 @@
+<preliminaryRqmts>
+title:Preliminary requirements
+Definition:The element <preliminaryRqmts> contains all preliminary requirements for a procedure, process or fault isolation.
+
+<productionMaintData>
+title:Production maintenance data
+DefinitionThe element <productionMaintData> contains the basic information required for the planning and preparation of the task.
+
+<reqCondGroup>
+Required conditions
+This element <reqCondGroup> contains any required conditions information. Required conditions are actions to be done and/or conditions that must be satisfied before the procedure which is the subject of the data module is started.
+
+Required persons

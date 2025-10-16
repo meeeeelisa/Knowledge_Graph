@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 簡化版 XSD：只包含 preliminaryRqmts 及其 8 個子元素 -->
+<xs:schema 
+    attributeFormDefault="qualified"
+    elementFormDefault="qualified"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    
+    <!-- 根元素：preliminaryRqmts -->
+    <xs:element name="preliminaryRqmts" type="preliminaryRqmtsElemType"/>
+    <xs:complexType name="preliminaryRqmtsElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="productionMaintData"/>
+            <xs:element ref="reqCondGroup"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="reqPersons"/>
+            <xs:element minOccurs="0" ref="reqTechInfoGroup"/>
+            <xs:element ref="reqSupportEquips"/>
+            <xs:element ref="reqSupplies"/>
+            <xs:element ref="reqSpares"/>
+            <xs:element ref="reqSafety"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- 1. productionMaintData -->
+    <xs:element name="productionMaintData" type="productionMaintDataElemType"/>
+    <xs:complexType name="productionMaintDataElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="thresholdInterval"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="workAreaLocationGroup"/>
+            <xs:element minOccurs="0" ref="taskDuration"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="thresholdInterval" type="xs:string"/>
+    <xs:element name="workAreaLocationGroup" type="xs:string"/>
+    <xs:element name="taskDuration" type="xs:string"/>
+    
+    <!-- 2. reqCondGroup -->
+    <xs:element name="reqCondGroup" type="reqCondGroupElemType"/>
+    <xs:complexType name="reqCondGroupElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="noConds"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="reqCond"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="noConds" type="xs:string"/>
+    <xs:element name="reqCond" type="xs:string"/>
+    
+    <!-- 3. reqPersons -->
+    <xs:element name="reqPersons" type="reqPersonsElemType"/>
+    <xs:complexType name="reqPersonsElemType">
+        <xs:choice maxOccurs="unbounded">
+            <xs:element ref="personnel"/>
+            <xs:element ref="person"/>
+        </xs:choice>
+    </xs:complexType>
+    
+    <xs:element name="personnel" type="personnelElemType"/>
+    <xs:complexType name="personnelElemType">
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="personCategory"/>
+            <xs:element minOccurs="0" ref="personSkill"/>
+            <xs:element minOccurs="0" ref="trade"/>
+            <xs:element minOccurs="0" ref="estimatedTime"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="person" type="personElemType"/>
+    <xs:complexType name="personElemType">
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="personCategory"/>
+            <xs:element minOccurs="0" ref="personSkill"/>
+            <xs:element minOccurs="0" ref="trade"/>
+            <xs:element minOccurs="0" ref="estimatedTime"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="personCategory" type="personCategoryElemType"/>
+    <xs:complexType name="personCategoryElemType">
+        <xs:sequence>
+            <xs:element ref="personCategoryCode"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="personCategoryCode" type="xs:string"/>
+    
+    <xs:element name="personSkill" type="personSkillElemType"/>
+    <xs:complexType name="personSkillElemType">
+        <xs:sequence>
+            <xs:element ref="skillLevelCode"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="skillLevelCode" type="xs:string"/>
+    
+    <xs:element name="trade" type="xs:string"/>
+    
+    <xs:element name="estimatedTime" type="estimatedTimeElemType"/>
+    <xs:complexType name="estimatedTimeElemType">
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="unitOfMeasure" type="xs:string"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    
+    <!-- 4. reqTechInfoGroup -->
+    <xs:element name="reqTechInfoGroup" type="reqTechInfoGroupElemType"/>
+    <xs:complexType name="reqTechInfoGroupElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="noTechInfos"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="reqTechInfo"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="noTechInfos" type="xs:string"/>
+    <xs:element name="reqTechInfo" type="xs:string"/>
+    
+    <!-- 5. reqSupportEquips -->
+    <xs:element name="reqSupportEquips" type="reqSupportEquipsElemType"/>
+    <xs:complexType name="reqSupportEquipsElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="noSupportEquips"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="supportEquipDescr"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="noSupportEquips" type="xs:string"/>
+    <xs:element name="supportEquipDescr" type="xs:string"/>
+    
+    <!-- 6. reqSupplies -->
+    <xs:element name="reqSupplies" type="reqSuppliesElemType"/>
+    <xs:complexType name="reqSuppliesElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="noSupplies"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="supply"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="noSupplies" type="xs:string"/>
+    <xs:element name="supply" type="xs:string"/>
+    
+    <!-- 7. reqSpares -->
+    <xs:element name="reqSpares" type="reqSparesElemType"/>
+    <xs:complexType name="reqSparesElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="noSpares"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="spare"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="noSpares" type="xs:string"/>
+    <xs:element name="spare" type="xs:string"/>
+    
+    <!-- 8. reqSafety -->
+    <xs:element name="reqSafety" type="reqSafetyElemType"/>
+    <xs:complexType name="reqSafetyElemType">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="noSafety"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="safetyRqmts"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="noSafety" type="xs:string"/>
+    <xs:element name="safetyRqmts" type="xs:string"/>
+    
+</xs:schema>

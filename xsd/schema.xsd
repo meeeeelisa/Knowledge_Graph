@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema attributeFormDefault="qualified"
+    elementFormDefault="qualified"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:annotation id="version">
+        <xs:documentation>Issue number: 6</xs:documentation>
+        <xs:documentation>Issue date: 2024-06-19</xs:documentation>
+        <xs:documentation>URL: http://www.s1000d.org/S1000D_6/xml_schema_flat/proced.xsd</xs:documentation>
+        <xs:documentation>Root element: reqPersons</xs:documentation>
+        <xs:documentation>Remarks: Test excerpt from proced.xsd</xs:documentation>
+    </xs:annotation>
+    
+    <!-- Global attribute definitions -->
+    <xs:attribute name="applicRefId" type="xs:string"/>
+    <xs:attribute name="id" type="xs:ID"/>
+    <xs:attribute name="numRequired" type="xs:positiveInteger"/>
+    <xs:attribute name="skillLevelCode" type="xs:string"/>
+    <xs:attribute name="unitOfMeasure" type="xs:string"/>
+    <xs:attribute name="controlAuthorityRefs" type="xs:string"/>
+    
+    <!-- Attribute groups -->
+    <xs:attributeGroup name="changeAttGroup">
+        <xs:attribute name="changeType" type="xs:string"/>
+        <xs:attribute name="changeMark" type="xs:string"/>
+    </xs:attributeGroup>
+    
+    <xs:attributeGroup name="securityAttGroup">
+        <xs:attribute name="securityClassification" type="xs:string"/>
+    </xs:attributeGroup>
+    <xs:element name="reqPersons" type="reqPersonsElemType"/>
+    <xs:complexType name="reqPersonsElemType">
+        <xs:choice maxOccurs="unbounded">
+            <xs:element ref="personnel"/>
+        </xs:choice>
+        <xs:attribute ref="applicRefId"/>
+        <xs:attribute ref="id"/>
+        <xs:attributeGroup ref="changeAttGroup"/>
+        <xs:attributeGroup ref="securityAttGroup"/>
+        <xs:attribute ref="controlAuthorityRefs"/>
+    </xs:complexType>
+    <xs:element name="personnel" type="personnelElemType"/>
+    <xs:complexType name="personnelElemType">
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="personCategory"/>
+            <xs:element minOccurs="0" ref="personSkill"/>
+            <xs:element minOccurs="0" ref="trade"/>
+            <xs:element minOccurs="0" ref="estimatedTime"/>
+        </xs:sequence>
+        <xs:attribute ref="id"/>
+        <xs:attribute ref="numRequired"/>
+        <xs:attributeGroup ref="changeAttGroup"/>
+        <xs:attributeGroup ref="securityAttGroup"/>
+        <xs:attribute ref="controlAuthorityRefs"/>
+    </xs:complexType>
+    <xs:element name="personCategory" type="personCategoryElemType"/>
+    <xs:complexType name="personCategoryElemType">
+        <xs:attribute ref="personCategoryCode" use="required"/>
+        <xs:attribute ref="id"/>
+        <xs:attributeGroup ref="changeAttGroup"/>
+        <xs:attributeGroup ref="securityAttGroup"/>
+        <xs:attribute ref="controlAuthorityRefs"/>
+    </xs:complexType>
+    <xs:attribute name="personCategoryCode" type="xs:string"/>
+    <xs:element name="personSkill" type="personSkillElemType"/>
+    <xs:complexType name="personSkillElemType">
+        <xs:attribute ref="skillLevelCode" use="required"/>
+        <xs:attribute ref="id"/>
+        <xs:attributeGroup ref="changeAttGroup"/>
+        <xs:attributeGroup ref="securityAttGroup"/>
+        <xs:attribute ref="controlAuthorityRefs"/>
+    </xs:complexType>
+    <xs:element name="trade" type="tradeElemType"/>
+    <xs:complexType mixed="true" name="tradeElemType">
+        <xs:attribute ref="id"/>
+        <xs:attributeGroup ref="changeAttGroup"/>
+        <xs:attributeGroup ref="securityAttGroup"/>
+        <xs:attribute ref="controlAuthorityRefs"/>
+    </xs:complexType>
+    <xs:element name="estimatedTime" type="estimatedTimeElemType"/>
+    <xs:complexType mixed="true" name="estimatedTimeElemType">
+        <xs:attribute ref="unitOfMeasure" use="required"/>
+        <xs:attribute ref="id"/>
+        <xs:attributeGroup ref="changeAttGroup"/>
+        <xs:attributeGroup ref="securityAttGroup"/>
+        <xs:attribute ref="controlAuthorityRefs"/>
+    </xs:complexType>
+</xs:schema>
